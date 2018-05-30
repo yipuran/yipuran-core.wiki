@@ -40,6 +40,15 @@ try(OutputStream out = new FileOutputStream("result.csv")){
 ```java
    c.createWithDblQuot(out, "MS932");
 ```
+## ファイルコレクション
+PATH指定の配下のファイルツリーをコレクションとして収集する。
+**org.yipuran.file.FileCollection**
+```java
+FileCollection.of("/opt").scan().stream().forEach(f->{
+   System.out.println(f.getAbsolutePath());
+});
+```
 
 ---
 #### [ＣＳＶ読込み](csvread)
+#### [ＣＳＶ書込み](csvwrite)
