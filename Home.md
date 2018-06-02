@@ -19,6 +19,30 @@ Item item = GenericBuilder.of(Item::new)
             .with(Item::setId, 1).with(Item::setName, "uranus")
             .build();
 ```
+##### setter が存在しない **public** フィールドの時、
+```java
+public class Foo{
+   public int id;
+}
+```
+```java
+Foo foo = GenericBuilder.of(Foo::new)
+.with(ThrowableBiConsumer.of((t, u)->t.getClass().getDeclaredField("id").set(t, u)), 1001)
+.build();
+```
+##### setter が存在しない **private** フィールドの時、
+```java
+public class Some{
+   private int id;
+}
+```
+```java
+Some some = GenericBuilder.of(Some::new)
+.with(Fieldsetter.of((t, u)->"id"), 1002)
+.build();
+```
+
+
 ## org.yipuran.csv.CsvCreator
 CSV作成用の列のリスト
 ```java
