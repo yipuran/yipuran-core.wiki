@@ -1,4 +1,23 @@
-# yipuran-core の中から、、、
+# yipuran-core Wiki
+
+## ログについて、
+SL4J を yipuran-core では使用して、依存関係 pom.xml に記述しています。
+logback までは依存の指定をしていません。
+
+##### SL4J + logback を使用する場合のサンプル
+pom.xml に logback-core と logback-classic を追加
+```xml
+<dependency>
+	<groupId>ch.qos.logback</groupId>
+	<artifactId>logback-core</artifactId>
+	<version>1.1.8</version>
+</dependency>
+<dependency>
+	<groupId>ch.qos.logback</groupId>
+	<artifactId>logback-classic</artifactId>
+	<version>1.1.8</version>
+</dependency>
+```
 
 ## GenericBuilder&lt;T&gt;
 setter だけが存在、
