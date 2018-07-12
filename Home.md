@@ -18,6 +18,12 @@ pom.xml に logback-core と logback-classic を追加
 	<version>1.1.8</version>
 </dependency>
 ```
+## Java9 以降の Google guice 使用について
+```
+WARNING: Illegal reflective access by com.google.inject.internal.cglib.core.$ReflectUtils$1
+```
+の警告ログを抑制するために、**org.yipuran.util.ReflectIllegalaccess** で、quit() メソッドが存在する。
+Guice Injector 生成の前で call することで Fieldリフレクション時の警告を抑制します。
 
 ## GenericBuilder&lt;T&gt;
 setter だけが存在、

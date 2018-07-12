@@ -19,6 +19,25 @@ try(OutputStream out = new FileOutputStream("sample.csv")){
 ```java
 c.createWithDblQuot(out, "MS932");
 ```
+#### UTF-8 BOM付きのＣＳＶ出力方法
+org.yipuran.csv パッケージ CsvCreator では、BOM出力機能は提供されるわけでなく、
+CsvCreator の createを実行する前で **org.yipuran.util.BOMfunction** を使用して出力すことになる。
+```java
+List<String[]> list = new ArrayList<>();
+```
+```java
+CsvCreator c = ()->()->list;
+```
+BOMfunction.push の実行
+```java
+try(OutputStream out = new FileOutputStream("sample.csv")){
+   BOMfunction.push(out);
+   c.create(out, "MS932");
+}catch(Exception e){
+   e.printStackTrace();
+}
+```
+
 
 ---
 #### [ＣＳＶ読込み](csvread)
