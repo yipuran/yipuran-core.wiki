@@ -32,6 +32,8 @@ Injector injector = Guice.createInjector(new AbstractModule(){
 Injector injector = Guice.createInjector(new PropertiesProviderModule("sample"));
 ```
 で済ませることができる。
+**PropertiesProviderModule を使用すると自動的にIPropertiesProvider の実装は、PropertiesProvider が使用されるようにインジェクトされる。**
+
 org.yipuran.provider.* これらの Properties の機能は、いずれも１つのＪＶＭ内で１いずれも１つのＪＶＭ内で１つのプロパティファイルを想定したバインド定義のインジェクションを提供するもので、
 複数にプロパティファイルについては、別のパッケージにある
 **org.yipuran.env.PropertyInject**
