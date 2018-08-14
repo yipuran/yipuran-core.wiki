@@ -102,3 +102,4 @@ FileCollection.of("/opt").scan().stream().forEach(f->{
 #### [ＣＳＶ読込み](csvread)
 #### [ＣＳＶ書込み](csvwrite)
 #### [Properties](Properties)
+#### [スクリプト実行](Script_exec)
