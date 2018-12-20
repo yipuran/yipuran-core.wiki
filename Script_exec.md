@@ -36,29 +36,30 @@ String stderr = a.getStderr();
 ```
 ## org.yipuran.util.process.ScriptExecutor
 プロセスとして実行するスクリプトをラムダ式、Supplier によるスクリプト実行から
-BiConsumer で結果標準出力と標準エラー出力を処理する。
-例外捕捉は全て標準エラー出力として受け取る。
+Consumer で結果標準出力と BiConsumer で標準エラー出力と例外捕捉を処理する。
 **java.lang.Process の exitValue()** 結果をメソッドの戻り値とする。
 
+以下のサンプルは、**run(Supplier,　Consumer, BiConsumer) メソッド**
+と、 **runStream(Supplier, Supplier, 　Consumer, BiConsumer) メソッド**
 
-BiConsumer は、標準出力、標準エラー出力を String で受け取る実行方法と
-InputStream(byte単位のストリーム）で受け取る実行方法の２通りのメソッドがある。
-以下のサンプルは、**run(Supplier, BiConsumer) メソッド** でString で受け取るメソッド
-BiConsumer がInputStream　のメソッドは、 **runStream(Supplier, BiConsumer) メソッド**
-
-BiConsumer のラムダが実行された後に、Process 実行結果を得る＝すなわちメソッドが返ってくる。
+ラムダが実行された後に、Process 実行結果を得る＝すなわちメソッドが返ってくる。
 ```java
-int sts = ScriptExecutor.run(()->"python /usr/local/app/myapp.py", (t, e)->{
+int sts = ScriptExecutor.run(()->"python /usr/local/app/myapp.py"
+, t->{
     System.out.println("stdout : " + t );
-    System.out.println("stderr : " + e );
+}, (t, e)->{
+    System.out.println("stderr : " + t );
+    e.printStackTrace();
 });
 ```
 スクリプト起動後、入力を必要とするスクリプトを実行する場合は、全ての入力テキストを与える Supplier&lt;Collection&lt;String&gt;&gt; か、入力テキストを読み取る InputStream を指定して実行する。
 ```java
 int sts = ScriptExecutor.run(()->"python"
 , ()->Arrays.asList("print(\"Hello Python\")\n", "exit()\n")
+, t->{
+    System.out.println("stdout : " + t );
 , (t, e)->{
-   System.out.println("stdout : " + t );
-   System.out.println("stderr : " + e );
+   System.out.println("stderr : " + t );
+   e.printStackTrace();
 });
 ```
