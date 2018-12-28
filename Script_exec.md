@@ -36,13 +36,22 @@ String stderr = a.getStderr();
 ```
 ## org.yipuran.util.process.ScriptExecutor
 プロセスとして実行するスクリプトをラムダ式、Supplier によるスクリプト実行から
-Consumer で結果標準出力と BiConsumer で標準エラー出力と例外捕捉を処理する。
-**java.lang.Process の exitValue()** 結果をメソッドの戻り値とする。
+以下、４種類のメソッドがある。
 
-以下のサンプルは、**run(Supplier,　Consumer, BiConsumer) メソッド**
-と、 **runStream(Supplier, Supplier, 　Consumer, BiConsumer) メソッド**
+（１）Consumer&lt;String&gt; で結果標準出力と BiConsumer&lt;String, Throwable&gt; で標準エラー出力と例外捕捉を処理する。
 
-ラムダが実行された後に、Process 実行結果を得る＝すなわちメソッドが返ってくる。
+（２）Consumer&lt;InputStream&gt; で結果標準出力と BiConsumer&lt;String, Throwable&gt; で標準エラー出力と例外捕捉を処理する。
+
+（３）(1) に、実行するプロセスが入力を要求する場合の為に、 Supplier&lt;Collection&lt;String&gt;&gt; が追加されたメソッド、
+
+（３）(2) に、実行するプロセスが入力を要求する場合の為に、 Supplier&lt;Collection&lt;String&gt;&gt; が追加されたメソッド、
+
+ScriptExecutor実行の戻り値は **java.lang.Process の exitValue()** 結果をメソッドの戻り値とする。
+
+サンプル
+
+**run(Supplier&lt;String&gt;,　Consumer&lt;String&gt;, BiConsumer&lt;String, Throwable&gt;) メソッド**
+
 ```java
 int sts = ScriptExecutor.run(()->"python /usr/local/app/myapp.py"
 , t->{
@@ -52,12 +61,35 @@ int sts = ScriptExecutor.run(()->"python /usr/local/app/myapp.py"
     e.printStackTrace();
 });
 ```
-スクリプト起動後、入力を必要とするスクリプトを実行する場合は、全ての入力テキストを与える Supplier&lt;Collection&lt;String&gt;&gt; か、入力テキストを読み取る InputStream を指定して実行する。
+
+**run(Supplier&lt;String&gt;, Supplier&lt;Collection&lt;String&gt;&gt;,　Consumer&lt;String&gt;, BiConsumer&lt;String, Throwable&gt;) メソッド**
+
 ```java
 int sts = ScriptExecutor.run(()->"python"
 , ()->Arrays.asList("print(\"Hello Python\")\n", "exit()\n")
 , t->{
     System.out.println("stdout : " + t );
+, (t, e)->{
+   System.out.println("stderr : " + t );
+   e.printStackTrace();
+});
+```
+
+**runStream(Supplier&lt;String&gt;, Supplier&lt;Collection&lt;String&gt;&gt;,　Consumer&lt;InputStream&gt;, BiConsumer&lt;String, Throwable&gt;) メソッド**
+
+```java
+OutputStream out;
+
+int sts = ScriptExecutor.runStream(()->"python sample.py"
+, ()->Arrays.asList("A\n", "B\n", "\n\n")
+, in->{
+       byte[] b = new byte[1024];
+       int len;
+       while((len=inst.read(b, 0, b.length)) >= 0){
+          out.write(b, 0, len);
+       }
+       out.flush();
+       out.close();
 , (t, e)->{
    System.out.println("stderr : " + t );
    e.printStackTrace();
