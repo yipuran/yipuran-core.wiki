@@ -69,7 +69,7 @@ int sts = ScriptExecutor.run(()->"python"
 , ()->Arrays.asList("print(\"Hello Python\")\n", "exit()\n")
 , t->{
     System.out.println("stdout : " + t );
-, (t, e)->{
+}, (t, e)->{
    System.out.println("stderr : " + t );
    e.printStackTrace();
 });
@@ -81,8 +81,8 @@ int sts = ScriptExecutor.run(()->"python"
 OutputStream out;
 
 int sts = ScriptExecutor.runStream(()->"python sample.py"
-, ()->Arrays.asList("A\n", "B\n", "\n\n")
-, in->{
+, ()->()->Arrays.asList("A", "B").stream().map(e->e + "\n").collect(Collectors.toList())
+, ThrowableConsumer.of(in->{
        byte[] b = new byte[1024];
        int len;
        while((len=inst.read(b, 0, b.length)) >= 0){
@@ -90,7 +90,7 @@ int sts = ScriptExecutor.runStream(()->"python sample.py"
        }
        out.flush();
        out.close();
-, (t, e)->{
+}), (t, e)->{
    System.out.println("stderr : " + t );
    e.printStackTrace();
 });
