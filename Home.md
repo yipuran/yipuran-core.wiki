@@ -103,3 +103,4 @@ FileCollection.of("/opt").scan().stream().forEach(f->{
 #### [ＣＳＶ書込み](csvwrite)
 #### [Properties](Properties)
 #### [スクリプト実行](Script_exec)
+#### [複数ソート](sorting)
