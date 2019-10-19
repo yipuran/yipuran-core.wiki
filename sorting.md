@@ -10,6 +10,7 @@
  - 全て降順指定
 
 ###（使用例）
+
 全て昇順指定
 ```Java
 List<Foo> list = list.stream()
