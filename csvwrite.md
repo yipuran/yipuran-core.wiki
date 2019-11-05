@@ -32,7 +32,7 @@ BOMfunction.push の実行
 ```java
 try(OutputStream out = new FileOutputStream("sample.csv")){
    BOMfunction.push(out);
-   c.create(out, "MS932");
+   c.create(out, "UTF-8");
 }catch(Exception e){
    e.printStackTrace();
 }
