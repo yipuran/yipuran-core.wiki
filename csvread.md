@@ -5,7 +5,7 @@
 - ヘッダ行読込み Consumerは、 １行を List&lt;String&gt; で、CSV行読込み BiConsumer の行番号は、１始まりで、１行分は、List&lt;String&gt; 読込む。
 ### SJIS の CSV
 ```java
-CsvProcess  process = new CsvProcess();
+Csvprocess  process = new Csvprocess();
 processor.read(new InputStreamReader(in, "MS932")
 , h->{
 　　// ｈ= List<String> ヘッダ行
@@ -16,7 +16,7 @@ processor.read(new InputStreamReader(in, "MS932")
 ```
 ### UTF-8 の CSV
 ```java
-CsvProcess  process = new CsvProcess();
+Csvprocess process = new Csvprocess();
 process.read(new InputStreamReader(in, StandardCharsets.UTF_8)
 , h->{
 　　// ｈ= List<String> ヘッダ行
@@ -30,7 +30,7 @@ process.read(new InputStreamReader(in, StandardCharsets.UTF_8)
 ## ＣＳＶヘッダ無し読込み：readNoheaderメソッド
 ### SJIS の CSV
 ```java
-CsvProcess  process = new CsvProcess();
+Csvprocess  process = new Csvprocess();
 process.readNoheader(new InputStreamReader(in, "MS932"), (n, p)->{
     // n = 行番号
     // p = １行の List<String>
@@ -38,7 +38,7 @@ process.readNoheader(new InputStreamReader(in, "MS932"), (n, p)->{
 ```
 ### UTF-8 の CSV
 ```java
-CsvProcess  process = new CsvProcess();
+Csvprocess  process = new Csvprocess();
 process.readNoheader(new InputStreamReader(in, StandardCharsets.UTF_8), (n, p)->{
     // n = 行番号
     // p = １行の List<String>
