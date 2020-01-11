@@ -1,7 +1,7 @@
 ## ＣＳＶ読込み
-**org.yipuran.csv.CsvProcess**
+**org.yipuran.csv.Csvprocess**
 ### ＣＳＶヘッダ有り読込み：readメソッド
-- CsvProcess でヘッダ行読込み Consumer と CSV行読込み、行番号と１行リストのBiConsumer が実行する。
+- Csvprocess でヘッダ行読込み Consumer と CSV行読込み、行番号と１行リストのBiConsumer が実行する。
 - ヘッダ行読込み Consumerは、 １行を List&lt;String&gt; で、CSV行読込み BiConsumer の行番号は、１始まりで、１行分は、List&lt;String&gt; 読込む。
 ### SJIS の CSV
 ```java
