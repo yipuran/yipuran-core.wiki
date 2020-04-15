@@ -104,3 +104,4 @@ FileCollection.of("/opt").scan().stream().forEach(f->{
 #### [Properties](Properties)
 #### [スクリプト実行](Script_exec)
 #### [複数ソート](sorting)
+#### [順列・組み合わせ](pch)
