@@ -3,7 +3,9 @@
 ### ＣＳＶヘッダ有り読込み：readメソッド
 - Csvprocess でヘッダ行読込み Consumer と CSV行読込み、行番号と１行リストのBiConsumer が実行する。
 - ヘッダ行読込み Consumerは、 １行を List&lt;String&gt; で、CSV行読込み BiConsumer の行番号は、１始まりで、１行分は、List&lt;String&gt; 読込む。
-### SJIS の CSV
+- ヘッダ行の各列をキーとして１行について Map<String, String>で読込む方法もある。
+
+#### SJIS の CSV
 ```java
 Csvprocess  process = new Csvprocess();
 processor.read(new InputStreamReader(in, "MS932")
@@ -14,7 +16,7 @@ processor.read(new InputStreamReader(in, "MS932")
    // p = １行の List<String>
 });
 ```
-### UTF-8 の CSV
+#### UTF-8 の CSV
 ```java
 Csvprocess process = new Csvprocess();
 process.read(new InputStreamReader(in, StandardCharsets.UTF_8)
@@ -25,10 +27,11 @@ process.read(new InputStreamReader(in, StandardCharsets.UTF_8)
    // p = １行の List<String>
 });
 ```
+**BOM付きＣＳＶ読込みは特別な処理をしなくても、CsvProcess は読込み可能である**
 
 
-## ＣＳＶヘッダ無し読込み：readNoheaderメソッド
-### SJIS の CSV
+### ＣＳＶヘッダ無し読込み：readNoheaderメソッド
+#### SJIS の CSV
 ```java
 Csvprocess  process = new Csvprocess();
 process.readNoheader(new InputStreamReader(in, "MS932"), (n, p)->{
@@ -36,7 +39,7 @@ process.readNoheader(new InputStreamReader(in, "MS932"), (n, p)->{
     // p = １行の List<String>
 });
 ```
-### UTF-8 の CSV
+#### UTF-8 の CSV
 ```java
 Csvprocess  process = new Csvprocess();
 process.readNoheader(new InputStreamReader(in, StandardCharsets.UTF_8), (n, p)->{
@@ -44,10 +47,33 @@ process.readNoheader(new InputStreamReader(in, StandardCharsets.UTF_8), (n, p)->
     // p = １行の List<String>
 });
 ```
-
 **BOM付きＣＳＶ読込みは特別な処理をしなくても、CsvProcess は読込み可能である**
 
-
+### ヘッダ行の各列をキーとして１行について Map<String, String> の読込み
+#### SJIS の CSV
+```java
+Csvprocess  process = new Csvprocess();
+process.read(new InputStreamReader(in, "MS932"), (n, ｍ)->{
+    // n = 行番号
+    // m = １行の Map<String, String>
+    m.entrySet().stream().forEach(e->{
+      // e.getKey()    : ヘッダキー
+      // e.getValue() ： 値
+    });
+});
+```
+#### UTF-8 の CSV
+```java
+Csvprocess  process = new Csvprocess();
+process.read(new InputStreamReader(in, StandardCharsets.UTF_8), (n, n)->{
+    // n = 行番号
+    // m = １行の Map<String, String>
+    m.entrySet().stream().forEach(e->{
+       // e.getKey()    : ヘッダキー
+       // e.getValue() ： 値
+    });
+});
+```
 ---
 #### [ＣＳＶ書込み](csvwrite)
 #### [Wiki-yiuran-core](Home)
