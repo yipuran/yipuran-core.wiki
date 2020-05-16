@@ -28,7 +28,7 @@ List<String[]> list = new ArrayList<>();
 ```java
 CsvCreator c = ()->()->list;
 ```
-##### UTF-8文字セット指定して、BOMfunction.push の実行で書込み
+##### UTF-8文字セット指定して、ＢＯＭ付きは、BOMfunction.push の実行で書込み
 ```java
 try(OutputStream out = new FileOutputStream("sample.csv")){
    BOMfunction.push(out);
@@ -37,10 +37,18 @@ try(OutputStream out = new FileOutputStream("sample.csv")){
    e.printStackTrace();
 }
 ```
-##### CsvCreator の createBomUTF8 メソッドで書込み
+##### 自動でＢＯＭ付き UTF-8文字、約束でメソッドで書込み
 ```java
 try(OutputStream out = new FileOutputStream("sample.csv")){
    c.createBomUTF8(out);
+}catch(Exception e){
+   e.printStackTrace();
+}
+```
+##### 自動でＢＯＭ付き UTF-8文字、ダブルクォート約束でメソッドで書込み
+```java
+try(OutputStream out = new FileOutputStream("sample.csv")){
+   c.createBomUTF8WithDblQuot(out);
 }catch(Exception e){
    e.printStackTrace();
 }

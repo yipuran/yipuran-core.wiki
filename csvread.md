@@ -39,7 +39,8 @@ process.readNoheader(new InputStreamReader(in, "MS932"), (n, p)->{
     // p = １行の List<String>
 });
 ```
-#### UTF-8 の CSV
+### UTF-8 の CSV
+**BOM付きＣＳＶ読込みは特別な処理をしなくても、CsvProcess は読込み可能である**
 ```java
 Csvprocess  process = new Csvprocess();
 process.readNoheader(new InputStreamReader(in, StandardCharsets.UTF_8), (n, p)->{
@@ -47,7 +48,6 @@ process.readNoheader(new InputStreamReader(in, StandardCharsets.UTF_8), (n, p)->
     // p = １行の List<String>
 });
 ```
-**BOM付きＣＳＶ読込みは特別な処理をしなくても、CsvProcess は読込み可能である**
 
 ### ヘッダ行の各列をキーとして１行について Map<String, String> の読込み
 #### SJIS の CSV
