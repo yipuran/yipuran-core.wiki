@@ -107,7 +107,7 @@ repositories {
 
 dependencied {
     testCompile group: 'junit' , name: 'junit' , '4.12'
-    compile 'org.yipuran.core:yipuran-core:4.16'
+    compile 'org.yipuran.core:yipuran-core:4.17'
 }
 ```
 
