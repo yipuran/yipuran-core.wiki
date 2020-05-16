@@ -65,7 +65,7 @@ process.read(new InputStreamReader(in, "MS932"), (n, ｍ)->{
 #### UTF-8 の CSV
 ```java
 Csvprocess  process = new Csvprocess();
-process.read(new InputStreamReader(in, StandardCharsets.UTF_8), (n, n)->{
+process.read(new InputStreamReader(in, StandardCharsets.UTF_8), (n, m)->{
     // n = 行番号
     // m = １行の Map<String, String>
     m.entrySet().stream().forEach(e->{
