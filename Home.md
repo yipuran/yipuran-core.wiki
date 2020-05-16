@@ -97,6 +97,19 @@ FileCollection.of("/opt").scan().stream().forEach(f->{
    System.out.println(f.getAbsolutePath());
 });
 ```
+## gradle
+build.gradle に書く
+```
+repositories {
+    mavebCentral()
+    maven { url 'https://github.com/yipuran/yipuran-core/mvn-repo'  }
+}
+
+dependencied {
+    testCompile group: 'junit' , name: 'junit' , '4.12'
+    compile 'org.yipuran.core:yipuran-core:4.16'
+}
+```
 
 ---
 #### [ＣＳＶ読込み](csvread)
