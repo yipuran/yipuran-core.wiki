@@ -12,7 +12,7 @@ processor.read(new InputStreamReader(in, "MS932")
 , h->{
 　　// ｈ= List<String> ヘッダ行
 }, (i, p)->{
-   // i = CSV行番号：１始まり
+   // i = CSV行番号：１始まり、ヘッダを除くため
    // p = １行の List<String>
 });
 ```
@@ -23,7 +23,7 @@ process.read(new InputStreamReader(in, StandardCharsets.UTF_8)
 , h->{
 　　// ｈ= List<String> ヘッダ行
 }, (i, p)->{
-   // i = CSV行番号：１始まり
+   // i = CSV行番号：１始まり、ヘッダを除くため
    // p = １行の List<String>
 });
 ```
@@ -35,7 +35,7 @@ process.read(new InputStreamReader(in, StandardCharsets.UTF_8)
 ```java
 Csvprocess  process = new Csvprocess();
 process.readNoheader(new InputStreamReader(in, "MS932"), (n, p)->{
-    // n = 行番号
+    // n = 行番号（０始まり、インデックスとしてのカウント）
     // p = １行の List<String>
 });
 ```
@@ -43,7 +43,7 @@ process.readNoheader(new InputStreamReader(in, "MS932"), (n, p)->{
 ```java
 Csvprocess  process = new Csvprocess();
 process.readNoheader(new InputStreamReader(in, StandardCharsets.UTF_8), (n, p)->{
-    // n = 行番号
+    // n = 行番号（０始まり、インデックスとしてのカウント）
     // p = １行の List<String>
 });
 ```
@@ -53,7 +53,7 @@ process.readNoheader(new InputStreamReader(in, StandardCharsets.UTF_8), (n, p)->
 ```java
 Csvprocess  process = new Csvprocess();
 process.read(new InputStreamReader(in, "MS932"), (n, ｍ)->{
-    // n = 行番号
+    // n = 行番号（１始まり、ヘッダを除くため）
     // m = １行の Map<String, String>
     m.entrySet().stream().forEach(e->{
       // e.getKey()    : ヘッダキー
@@ -65,7 +65,7 @@ process.read(new InputStreamReader(in, "MS932"), (n, ｍ)->{
 ```java
 Csvprocess  process = new Csvprocess();
 process.read(new InputStreamReader(in, StandardCharsets.UTF_8), (n, m)->{
-    // n = 行番号
+    // n = 行番号（１始まり、ヘッダを除くため）
     // m = １行の Map<String, String>
     m.entrySet().stream().forEach(e->{
        // e.getKey()    : ヘッダキー
@@ -73,6 +73,23 @@ process.read(new InputStreamReader(in, StandardCharsets.UTF_8), (n, m)->{
     });
 });
 ```
+## 空列の扱いについて、
+ＣＳＶでカンマ区切り文字の連続、もしくは区切り文字の間は空白文字しかない列について、
+**Csvprocess**　は以下のルールで 列が示すString オブジェクトにする。
+### デフォルトコンストラクタで、Csvprocess生成
+```java
+Csvprocess c = new Csvprocess();
+```
+**空の列は、空文字 "" として、List&lt;String>に追加される。**
+
+### NULL変換読込み指定コンストラクタで、Csvprocess生成
+```java
+Csvprocess c = new Csvprocess(true);
+```
+**空の列は、null として、List&lt;String>に追加される。**
+
+false を指定するのは、デフォルトコンストラクタを呼ぶのと同じ
+
 ---
 #### [ＣＳＶ書込み](csvwrite)
 #### [Wiki-yiuran-core](Home)
