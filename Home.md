@@ -67,28 +67,6 @@ Some some = GenericBuilder.of(Some::new)
 .build();
 ```
 
-
-## org.yipuran.csv.CsvCreator
-CSV作成用の列のリスト
-```java
-List<String[]> list = new ArrayList<>();
-```
-リストに格納して
-```java
-CsvCreator c = ()->()->list;
-```
-出力
-```java
-try(OutputStream out = new FileOutputStream("result.csv")){
-   c.create(out, "MS932");
-}catch(Exception e){
-   e.printStackTrace();
-}
-```
-ダブルクォート括りにする場合は、**create** の代わりに **createWithDblQuot**
-```java
-   c.createWithDblQuot(out, "MS932");
-```
 ## ファイルコレクション
 PATH指定の配下のファイルツリーをコレクションとして収集する。
 **org.yipuran.file.FileCollection**
@@ -112,8 +90,6 @@ dependencied {
 ```
 
 ---
-#### [ＣＳＶ読込み](csvread)
-#### [ＣＳＶ書込み](csvwrite)
 #### [Properties](Properties)
 #### [スクリプト実行](Script_exec)
 #### [複数ソート](sorting)
