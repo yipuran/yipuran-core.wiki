@@ -83,3 +83,5 @@ FileCollection.of("/opt").scan().stream().forEach(f->{
 #### [スクリプト実行](Script_exec)
 #### [複数ソート](sorting)
 #### [順列・組み合わせ](pch)
+#### [Java9 dropWhileとtakeWhile をJava8で代用](dropAndTakeStream)
+#### [正規表現Streamの処理](regexstream.md)
