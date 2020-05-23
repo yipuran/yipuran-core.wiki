@@ -26,7 +26,6 @@ WARNING: Illegal reflective access by com.google.inject.internal.cglib.core.$Ref
 Guice Injector 生成の前で call することで Fieldリフレクション時の警告を抑制します。
 
 ## GenericBuilder&lt;T&gt;
-setter だけが存在、
 ```java
 public class Item{
    public int id;
@@ -44,18 +43,13 @@ Item item = GenericBuilder.of(Item::new)
             .with(Item::setId, 1).with(Item::setName, "uranus")
             .build();
 ```
-##### setter が存在しない **public** フィールドの時、
+## Fieldsetter
+setter 有無や参照スコープに関係なく、フィールドに値をセット<br/>
+例）name フィールドに 文字列 "uranus" をセット
 ```java
-public class Foo{
-   public int id;
-}
+Fieldsetter.of((t, u)->"name").accept(item, "uran");
 ```
-```java
-Foo foo = GenericBuilder.of(Foo::new)
-.with(ThrowableBiConsumer.of((t, u)->t.getClass().getDeclaredField("id").set(t, u)), 1001)
-.build();
-```
-##### setter が存在しない **private** フィールドの時、
+**Fieldsetter を使うと、GenericBuilderもsetter有無に関係なくセットできる**
 ```java
 public class Some{
    private int id;
@@ -67,7 +61,14 @@ Some some = GenericBuilder.of(Some::new)
 .build();
 ```
 
-## ファイルコレクション
+## Fieldgetter
+getter 有無や参照スコープに関係なく、フィールドの値を取得する。<br/>
+Fieldgetter 実行で cast が必要であるが継承元フィールドでも取得が可能
+```java
+int id = (int)Fieldgetter.of(t->"id").apply(some);
+```
+
+### ファイルコレクション
 PATH指定の配下のファイルツリーをコレクションとして収集する。
 **org.yipuran.file.FileCollection**
 ```java
@@ -75,21 +76,9 @@ FileCollection.of("/opt").scan().stream().forEach(f->{
    System.out.println(f.getAbsolutePath());
 });
 ```
-## gradle
-build.gradle に書く
-```
-repositories {
-    mavebCentral()
-    maven { url 'https://github.com/yipuran/yipuran-core/mvn-repo'  }
-}
-
-dependencied {
-    testCompile group: 'junit' , name: 'junit' , '4.12'
-    compile 'org.yipuran.core:yipuran-core:4.17'
-}
-```
 
 ---
+#### [グルーピング・コレクション](mapcollections)
 #### [Properties](Properties)
 #### [スクリプト実行](Script_exec)
 #### [複数ソート](sorting)
