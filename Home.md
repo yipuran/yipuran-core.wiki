@@ -1,5 +1,9 @@
 # yipuran-core Wiki
 
+## Javadoc
+[yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/4705620/yipuran-core-doc.zip)
+
+
 ## ログについて、
 SL4J を yipuran-core では使用して、依存関係 pom.xml に記述しています。
 logback までは依存の指定をしていません。
