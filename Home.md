@@ -1,7 +1,7 @@
 # yipuran-core Wiki
 
 ## Javadoc
-[yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/4705620/yipuran-core-doc.zip)
+[yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/4773979/yipuran-core-doc.zip)
 
 
 ## ログについて、
