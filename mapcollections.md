@@ -16,9 +16,10 @@ m.accept("a", "B");
 
 ## MapSetpush<K, V>
 ```java   
-Map<String, List<String>> map = new HashMap<>();
+Map<String, Set<String>> map = new HashMap<>();
 MapSetpush<String, String> m = MapListpush.of(map);
 m.accept("a", "A");
+m.accept("a", "B");
 m.accept("a", "B");
 ```
 デフォルトは HashSet になるので、TreeSet にしたい場合は、Supplier を使用して
