@@ -72,6 +72,30 @@ Fieldgetter 実行で cast が必要であるが継承元フィールドでも�
 int id = (int)Fieldgetter.of(t->"id").apply(some);
 ```
 
+## ApplyConsumer&lt;T, U&gt;
+Function apply の実行結果で Biconsumer accept を実行する。
+例）Baseクラスが持つ値を Itemクラスにセットする
+```java
+Base base;
+Iten item;
+//
+ApplyConsumer.of(Base::getId, Item::setId)
+.and(Base::getName, Item::setName)
+.and(Base::getDate, Item::setDate)
+.accept(base, item);
+```
+
+## AcceptFunction&lt;T, U&gt;
+BiConsumer として accept 実行した結果を Function&lt;T, T&gt;として生成する。
+例）Optional の map を利用してインスタンス生成から属性値セットまで実行する
+```java
+Foo foo = Optional.of(new Foo())
+        .map(AcceptFunction.of(Foo::setId, 1001))
+        .map(AcceptFunction.of(Foo::setName, "Yip"))
+        .map(AcceptFunction.of(Foo::setLocate, "Tokyo"))
+　      .get();
+```
+
 ### ファイルコレクション
 PATH指定の配下のファイルツリーをコレクションとして収集する。
 **org.yipuran.file.FileCollection**
