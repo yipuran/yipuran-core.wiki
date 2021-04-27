@@ -94,6 +94,7 @@ Foo foo = Optional.of(new Foo())
         .map(AcceptFunction.of(Foo::setLocate, "Tokyo"))
 　      .get();
 ```
+### [NullableFunction&lt;T, R&gt;　の説明リンク](nullablefunction)
 
 ### ファイルコレクション
 PATH指定の配下のファイルツリーをコレクションとして収集する。
