@@ -3,31 +3,7 @@
 ## Javadoc
 [yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/6409480/yipuran-core-doc.zip)
 
-## ログについて、
-SL4J を yipuran-core では使用して、依存関係 pom.xml に記述しています。
-logback までは依存の指定をしていません。
-
-##### SL4J + logback を使用する場合のサンプル
-pom.xml に logback-core と logback-classic を追加
-```xml
-<dependency>
-	<groupId>ch.qos.logback</groupId>
-	<artifactId>logback-core</artifactId>
-	<version>1.1.8</version>
-</dependency>
-<dependency>
-	<groupId>ch.qos.logback</groupId>
-	<artifactId>logback-classic</artifactId>
-	<version>1.1.8</version>
-</dependency>
-```
-## Java9 以降の Google guice 使用について
-```
-WARNING: Illegal reflective access by com.google.inject.internal.cglib.core.$ReflectUtils$1
-```
-の警告ログを抑制するために、**org.yipuran.util.ReflectIllegalaccess** で、quiet​() メソッドが存在する。
-Guice Injector 生成の前で call することで Fieldリフレクション時の警告を抑制します。
-
+####- [ログ説明のリンク](logguide)
 ## GenericBuilder&lt;T&gt;
 ```java
 public class Item{
@@ -95,15 +71,7 @@ Foo foo = Optional.of(new Foo())
 　      .get();
 ```
 ### [NullableFunction&lt;T, R&gt;　の説明リンク](nullablefunction)
-
-### ファイルコレクション
-PATH指定の配下のファイルツリーをコレクションとして収集する。
-**org.yipuran.file.FileCollection**
-```java
-FileCollection.of("/opt").scan().stream().forEach(f->{
-   System.out.println(f.getAbsolutePath());
-});
-```
+### [MapFunction&lt;K, V&gt;　の説明リンク](mapfunction)
 
 ---
 #### [グルーピング・コレクション](mapcollections)
@@ -115,3 +83,13 @@ FileCollection.of("/opt").scan().stream().forEach(f->{
 #### [正規表現Streamの処理](regexstream)
 #### [正規表現ユーティリティ](RegExpress)
 #### [HttpClient](httpclient)
+---
+
+### ファイルコレクション
+PATH指定の配下のファイルツリーをコレクションとして収集する。
+**org.yipuran.file.FileCollection**
+```java
+FileCollection.of("/opt").scan().stream().forEach(f->{
+   System.out.println(f.getAbsolutePath());
+});
+```
