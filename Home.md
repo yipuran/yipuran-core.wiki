@@ -3,7 +3,7 @@
 ## Javadoc
 [yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/6409480/yipuran-core-doc.zip)
 
-####- [ログ説明のリンク](logguide)
+#### [ログ説明のリンク](logguide)
 ## GenericBuilder&lt;T&gt;
 ```java
 public class Item{
