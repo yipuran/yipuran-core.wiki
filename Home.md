@@ -1,7 +1,7 @@
 # yipuran-core Wiki
 
 ## Javadoc
-[yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/7491594/yipuran-core-doc.zip)
+[yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/7739080/yipuran-core-doc.zip)
 
 #### [ログ説明のリンク](logguide)
 ## GenericBuilder&lt;T&gt;
@@ -58,6 +58,17 @@ ApplyConsumer.of(Base::getId, Item::setId)
 .and(Base::getName, Item::setName)
 .and(Base::getDate, Item::setDate)
 .accept(base, item);
+```
+
+## ReturnalConsumer&lt;T&gt;
+Consumer実行結果を取得する<br/>
+setter など、返却値をもたないメソッドを実行した後のインスタンス取得に効果を発揮する。
+ReturnalConsumer　を使い回す方法もできる。
+```java
+Item item = ReturnalConsumer.of(Item.class)
+           .with(e->e.setName("Apple"))
+           .with(e->e.setLength(142))
+           .get(new Item());
 ```
 
 ## AcceptFunction&lt;T, U&gt;
