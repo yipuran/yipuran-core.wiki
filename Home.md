@@ -1,7 +1,7 @@
 # yipuran-core Wiki
 
 ## Javadoc
-[yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/7739080/yipuran-core-doc.zip)
+[yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/8310859/yipuran-core-doc.zip)
 
 #### [ログ説明のリンク](logguide)
 ## GenericBuilder&lt;T&gt;
