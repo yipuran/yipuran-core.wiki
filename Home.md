@@ -1,7 +1,7 @@
 # yipuran-core Wiki
 
 ## Javadoc
-[yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/8310859/yipuran-core-doc.zip)
+[yipuran-core-doc.zip](https://github.com/yipuran/yipuran-core/files/8692483/yipuran-core-doc.zip)
 
 #### [ログ説明のリンク](logguide)
 ## GenericBuilder&lt;T&gt;
@@ -46,6 +46,8 @@ Fieldgetter 実行で cast が必要であるが継承元フィールドでも�
 ```java
 int id = (int)Fieldgetter.of(t->"id").apply(some);
 ```
+
+#### [FieldCopy　説明のリンク](fieldcopy)
 
 ## ApplyConsumer&lt;T, U&gt;
 Function apply の実行結果で Biconsumer accept を実行する。

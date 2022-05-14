@@ -1,0 +1,54 @@
+## フィールドのコピー
+
+**同じ型クラス間が前提の**、属性フィールド値のコピー
+
+### FieldCopy&lt;T&gt;　単一のフィールド名指定
+
+```Java
+public static <T> Consumer<T> of(FieldCopy<T> function, T t)
+```
+function が、コピーするフィールド名返して、t オブジェクトへコピーを行う Consumerを返す。
+
+サンプル
+```Java
+public class Item{
+   int value;
+}
+```
+```Java
+FieldCopy.of(t->"value", to).accept(from);
+```
+
+### FieldArrayCopy&lt;T&gt;　フィールド名配列指定
+```Java
+public static <T> Consumer<T> of(FieldArrayCopy<T> function, T t)
+```
+function が、コピーするフィールド名返して、t オブジェクトへコピーを行う Consumerを返す。
+
+サンプル
+```Java
+public class Item{
+   int value;
+   String　name;
+}
+```
+```Java
+FieldArrayCopy.of(t->new String[]{ "value", "name" }, to).accept(from);
+```
+
+### FieldListCopy&lt;T&gt;　フィールド名リスト指定
+```Java
+public static <T> Consumer<T> of(FieldListCopy<T> function, T t)
+```
+function が、コピーするフィールド名返して、t オブジェクトへコピーを行う Consumerを返す。
+
+サンプル
+```Java
+public class Item{
+   int value;
+   String　name;
+}
+```
+```Java
+FieldListCopy.of(t->List.of("value", "name"), to).accept(from);
+```
