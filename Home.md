@@ -72,6 +72,17 @@ Item item = ReturnalConsumer.of(Item.class)
            .with(e->e.setLength(142))
            .get(new Item());
 ```
+Pattern Matcher で使う
+```Java
+String str = "aaa134_cd45_def";
+String res = ReturnalConsumer.of(Matcher.class)
+   .with(Matcher::find)
+   .get(Pattern.compile("\\d+").matcher(str))
+   .group();
+```
+```
+134
+```
 
 ## AcceptFunction&lt;T, U&gt;
 BiConsumer として accept 実行した結果を Function&lt;T, T&gt;として生成する。
