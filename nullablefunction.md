@@ -21,9 +21,6 @@ Function<Drink, String> f2 = Drink::getName;
 ```java
 String name = NullableFunction.bind(f1, f2).apply(bucket);
 ```
-```java
-String name = f1.andThen(Drink::getName, ()->"Drink name is null").apply(bucket);
-```
 
 ##### static Function<T, R> bind(Function<T,V> before, Function<V,R> after)
 - ２個の Function 実行を結合.前方Function結果が null の場合、null を返す
